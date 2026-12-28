@@ -17,8 +17,8 @@ class ApiImcApplicationTests {
 	@Autowired
 	private MockMvc mvc;
 
-	private static String persona(String nombre, int peso) {
-		return String.format("{\"nombre\":\"%s\",\"edad\":30,\"peso\":%d,\"altura\":170}", nombre, peso);
+	private static String persona(String nombre, double peso) {
+		return String.format(java.util.Locale.ROOT, "{\"nombre\":\"%s\",\"edad\":30,\"peso\":%.1f,\"altura\":170}", nombre, peso);
 	}
 
 	@Test
@@ -31,8 +31,8 @@ class ApiImcApplicationTests {
 
 		mvc.perform(get(url)).andExpect(status().isOk()).andExpect(jsonPath("$.nombre").value("Ana"));
 		mvc.perform(get("/api/persona/")).andExpect(jsonPath("$.length()").value(1));
-		mvc.perform(put(url).contentType(MediaType.APPLICATION_JSON).content(persona("Ana", 65)))
-				.andExpect(jsonPath("$.peso").value(65));
+		mvc.perform(put(url).contentType(MediaType.APPLICATION_JSON).content(persona("Ana", 65.5)))
+				.andExpect(jsonPath("$.peso").value(65.5));
 		mvc.perform(delete(url)).andExpect(status().isNoContent());
 		mvc.perform(delete(url)).andExpect(status().isNotFound());
 		mvc.perform(get(url)).andExpect(status().isNotFound());

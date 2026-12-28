@@ -21,14 +21,16 @@ public class Persona {
 	private String nombre;
 	@Min(0)
 	private int edad;
+	/** Peso en kilos. */
 	@Min(1)
-	private int peso;
+	private double peso;
+	/** Altura en centímetros. */
 	@Min(1)
 	private int altura; 
 	
 	public Persona(){}
 	
-	public Persona(Long id, String nombre, int edad, int peso, int altura) {
+	public Persona(Long id, String nombre, int edad, double peso, int altura) {
 
 		this.id = id;
 		this.nombre = nombre;
@@ -56,10 +58,10 @@ public class Persona {
 	public void setEdad(int edad) {
 		this.edad = edad;
 	}
-	public int getPeso() {
+	public double getPeso() {
 		return peso;
 	}
-	public void setPeso(int peso) {
+	public void setPeso(double peso) {
 		this.peso = peso;
 	}
 	public int getAltura() {
