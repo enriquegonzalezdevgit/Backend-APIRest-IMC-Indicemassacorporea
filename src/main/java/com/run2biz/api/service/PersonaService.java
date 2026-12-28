@@ -3,7 +3,6 @@ package com.run2biz.api.service;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.run2biz.api.model.Persona;
@@ -11,36 +10,38 @@ import com.run2biz.api.repository.PersonaRepository;
 
 @Service
 public class PersonaService {
-	
-	@Autowired
-	private PersonaRepository personaRepository;
-	
-	//Metodo para crear persona
 
-	public Persona create (Persona persona) {
-		
-		return personaRepository.save(persona);
-		
+	private final PersonaRepository personaRepository;
+
+	public PersonaService(PersonaRepository personaRepository) {
+		this.personaRepository = personaRepository;
 	}
-	
-	//Metodo para listar personas
-	
-	public List<Persona> getAllPersonas () {
-		
+
+	public Persona create(Persona persona) {
+		persona.setId(null);
+		return personaRepository.save(persona);
+	}
+
+	public List<Persona> getAllPersonas() {
 		return personaRepository.findAll();
 	}
-	
-	//Eliminar una persona de la lista
-	
-	public void delete (Optional<Persona> persona) {
-		
-			personaRepository.deleteById(persona.get().getId());
-	}
-	
-	//Buscar una persona por ID
-	
+
 	public Optional<Persona> findById(Long id) {
-		
 		return personaRepository.findById(id);
+	}
+
+	public Optional<Persona> update(Long id, Persona datos) {
+		return personaRepository.findById(id).map(persona -> {
+			datos.setId(id);
+			return personaRepository.save(datos);
+		});
+	}
+
+	public boolean delete(Long id) {
+		if (!personaRepository.existsById(id)) {
+			return false;
+		}
+		personaRepository.deleteById(id);
+		return true;
 	}
 }

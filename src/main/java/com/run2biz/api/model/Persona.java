@@ -6,6 +6,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
 
 @Entity
 @Table (name = "persona")
@@ -15,9 +17,13 @@ public class Persona {
 	private Long id;
 	
 	@Column (name= "nombre")
+	@NotBlank
 	private String nombre;
+	@Min(0)
 	private int edad;
+	@Min(1)
 	private int peso;
+	@Min(1)
 	private int altura; 
 	
 	public Persona(){}
